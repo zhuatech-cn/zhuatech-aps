@@ -1,5 +1,15 @@
 [简体中文](README.md) | **English**
 
+## Preview and import a review ledger
+
+Open /operations.html and expand the CSV panel after signing in. Columns in this project's template: id, orderQty, completedQty, batchSize, cycleMinutes, setupMinutes, availableMinutes.
+
+Download the empty template or the example. Save UTF-8 CSV with a header (reordering is supported). Keep identifiers and decimals as text; use YYYY-MM-DD dates and the listed option codes. Files are limited to 1 MiB and 100 items after merging. The output report is not the input template.
+
+Append refuses existing IDs. Merge uses a case-insensitive ID to update rows or add new ones, preserving unmentioned records. Replace removes absent rows. Check the insert/update/unchanged/removal preview first. Any error blocks the entire import. Download the issue list and correct the source file before trying again.
+
+Confirm destructive changes explicitly. Evaluation is separate; a pinned baseline survives import. Undo restores the previous rows only before further edits or a date change. Reloading or ending the session clears the preview and undo buffer. Files are parsed locally. Running calculations sends business fields to the authenticated service but never posts a transaction. Protect downloaded files. See [ledger-import.js](frontend/public/ledger-import.js).
+
 ## Shop floor: release, pause, report and verify
 
 Back up MySQL before applying Flyway V2__report_receipts.sql and releasing the API and client together. A planner can hold or resume a released or running work order under Plan orders. Changes require reasons and a matching revision. The latest 100 state changes show account, timestamp and reason. Closing is driven by accepted output, not by the planner control. Paused and completed jobs are read-only on the shop floor.
