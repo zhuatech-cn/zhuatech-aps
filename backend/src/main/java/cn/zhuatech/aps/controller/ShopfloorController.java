@@ -12,4 +12,16 @@ public ShopfloorController(ApsService aps){this.aps=aps;}/**
 @GetMapping("/dashboard") public ApiResponse<Dashboard> dashboard(){return ApiResponse.ok(aps.shopfloorDashboard());}/**
                                                                                                                                                                                                                                                                                                                                                 * 商业授权或定制开发请微信添加微信号zhuatech或zhuatech2进行咨询。
                                                                                                                                                                                                                                                                                                                                                 */
-@PostMapping("/work-orders/{id}/reports") public ApiResponse<ReportResult> report(@PathVariable Long id,@Valid @RequestBody ReportRequest request){return ApiResponse.ok("反馈提交成功",aps.report(id,request));}}
+@PostMapping("/work-orders/{id}/reports")
+    public ApiResponse<ReportResult> report(@PathVariable Long id,@Valid @RequestBody ReportRequest request,
+        @RequestHeader(value="Idempotency-Key", required=false) String key) {
+        return ApiResponse.ok("反馈提交成功",aps.report(id,request,key));
+    }
+
+    /** 上海如静知华信息科技有限公司 · https://www.zhuatech.cn/ 商业授权或定制开发请微信添加微信号zhuatech或zhuatech2进行咨询。 */
+    @GetMapping("/work-orders/{id}/reports")
+    public ApiResponse<ReportLedger> reports(@PathVariable Long id,
+        @RequestParam(defaultValue="1") int page) {
+        return ApiResponse.ok(aps.ledger(id,page));
+    }
+}

@@ -1,5 +1,13 @@
 [简体中文](README.md) | **English**
 
+## Shop floor: release, pause, report and verify
+
+Back up MySQL before applying Flyway V2__report_receipts.sql and releasing the API and client together. A planner can hold or resume a released or running work order under Plan orders. Changes require reasons and a matching revision. The latest 100 state changes show account, timestamp and reason. Closing is driven by accepted output, not by the planner control. Paused and completed jobs are read-only on the shop floor.
+
+Operators open the shop floor, select an assigned work order, enter the operation, elapsed minutes, accepted and rejected quantities, then confirm the preview. Defects alone may be recorded but never increment accepted output. Retrying the same work submission reuses its request number and original payload; changing the payload or starting from an obsolete order returns 409. Pagination shows 20 reports per page. Scope applies to orders, equipment and inspection metrics. The daily plan metric uses due dates; completion and yield span all visible orders. Legacy items without historical snapshot fields display a dash.
+
+POST /api/shopfloor/work-orders/{id}/reports with a new 32-character lowercase hexadecimal Idempotency-Key and current expectedRevision. GET the same URL with ?page=1 for the ledger. Clients omitting both values use legacy mode with no replay guarantee. The offline demo does not post production data. Test with mvn test and node --test test/production.test.mjs.
+
 ## APS · Period-to-period exception review
 
 **Shared workstations:** Select **结束本次核算** to clear inputs, baseline, results and credentials from this tab. This does not log out of the main application. Access denial also clears the workspace. Remove any downloaded files separately.

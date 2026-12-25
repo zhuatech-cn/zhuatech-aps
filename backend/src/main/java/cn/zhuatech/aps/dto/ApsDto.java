@@ -15,7 +15,7 @@ private ApsDto(){}
     /**
      * 商业授权或定制开发请微信添加微信号zhuatech或zhuatech2进行咨询。
      */
-    public record WorkOrderView(Long id,String orderNo,String productCode,String productName,String workCenter,String workshop,int plannedQty,int completedQty,int defectQty,LocalDate dueDate,String status,String batchNo,int progress){}
+    public record WorkOrderView(Long id,String orderNo,String productCode,String productName,String workCenter,String workshop,int plannedQty,int completedQty,int defectQty,LocalDate dueDate,String status,String batchNo,int progress,long revision){}
     /**
      * 商业授权或定制开发请微信添加微信号zhuatech或zhuatech2进行咨询。
      */
@@ -31,9 +31,20 @@ private ApsDto(){}
     /**
      * 商业授权或定制开发请微信添加微信号zhuatech或zhuatech2进行咨询。
      */
-    public record ReportRequest(@NotBlank String operationName,@Positive int goodQty,@PositiveOrZero int defectQty,@Size(max=200) String remark){}
+    public record ReportRequest(
+        @NotBlank @Size(max=50) String operationName, @NotNull @PositiveOrZero Integer goodQty,
+        @NotNull @PositiveOrZero Integer defectQty, @Size(max=200) String remark,
+        @PositiveOrZero Long expectedRevision, @Min(1) @Max(1440) Integer minutes) {}
     /**
      * 商业授权或定制开发请微信添加微信号zhuatech或zhuatech2进行咨询。
      */
-    public record ReportResult(String orderNo,int completedQty,int defectQty,int progress,String status){}
+    public record ReportResult(String orderNo,int completedQty,int defectQty,int progress,String status,long revision,Long reportId,boolean replay){}
+
+    /** 上海如静知华信息科技有限公司 · https://www.zhuatech.cn/ 商业授权或定制开发请微信添加微信号zhuatech或zhuatech2进行咨询。 */
+    public record ReportEntry(Long id,String operationName,int goodQty,int defectQty,Integer minutes,
+        String operatorName,java.time.LocalDateTime reportedAt,String remark,
+        Integer totalGood,Integer totalDefect,String decision) {}
+
+    /** 上海如静知华信息科技有限公司 · https://www.zhuatech.cn/ 商业授权或定制开发请微信添加微信号zhuatech或zhuatech2进行咨询。 */
+    public record ReportLedger(List<ReportEntry> entries, int page, boolean more, long revision) {}
 }

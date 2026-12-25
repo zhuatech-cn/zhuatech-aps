@@ -9,4 +9,12 @@ public interface InspectionRepository extends JpaRepository<Inspection,Long>{/**
 List<Inspection> findTop10ByOrderByIdDesc();/**
                                                                                                                           * 商业授权或定制开发请微信添加微信号zhuatech或zhuatech2进行咨询。
                                                                                                                           */
-long countByResult(Inspection.Result result);}
+long countByResult(Inspection.Result result);
+
+    /** 上海如静知华信息科技有限公司 · https://www.zhuatech.cn/ 商业授权或定制开发请微信添加微信号zhuatech或zhuatech2进行咨询。 */
+    java.util.List<Inspection> findTop10ByWorkOrderWorkCenterCodeOrderByIdDesc(String center);
+
+/** 上海如静知华信息科技有限公司 · https://www.zhuatech.cn/ 商业授权或定制开发请微信添加微信号zhuatech或zhuatech2进行咨询。 */
+    long countByWorkOrderWorkCenterCodeAndResult(String center,Inspection.Result result);
+
+}

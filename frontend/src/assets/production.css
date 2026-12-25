@@ -1,0 +1,39 @@
+/* Copyright 2026 Shanghai Rujing Zhihua Information Technology Co., Ltd. · https://www.zhuatech.cn/ */
+.aps-work{font:14px/1.6 "PingFang SC","Microsoft YaHei",Arial,sans-serif;color:#1a2c40;min-width:0;max-width:1540px;margin:0 auto}
+.aps-work h1{font-size:20px;margin:4px auto 4px 0}
+.aps-work h2{font-size:16px;margin:2px auto 2px 0}
+.aps-work .aps-title,.aps-work .aps-bar,.aps-work .aps-switch{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.aps-work .aps-switch{margin:15px 0 0;gap:0}
+.aps-work .aps-block{background:#fff;border:1px solid #dfe5ec;margin-bottom:14px;padding:18px;min-width:0}
+.aps-work :is(select,textarea,button,input:not([type=checkbox])){font:inherit;background:white;padding:7px 11px;border:1px solid #b6c4d4;border-radius:2px;min-height:34px;color:#21374d;max-width:100%;box-sizing:border-box}
+.aps-work button:not(:disabled){cursor:pointer}
+.aps-work button:disabled{opacity:.55;cursor:not-allowed}
+.aps-work .aps-switch button{color:#39546d;border:0;border-bottom:2px solid #d1dce8;min-width:100px}
+.aps-work :is(button:focus-visible,input:focus-visible,select:focus-visible){outline:2px solid #1669c8;outline-offset:1px}
+.aps-work .aps-switch button.chosen{border-color:#1260c2;color:#1256a4}
+.aps-work :is(.aps-submit){color:white;background:#1365c9;border-color:#1365c9}
+.aps-work .aps-table{overflow:auto;max-height:58vh}
+.aps-work table{width:100%;border-collapse:separate;white-space:nowrap;border-spacing:0;min-width:auto}
+.aps-work th,.aps-work td{padding:11px 13px;text-align:left;border-bottom:1px solid #e2e6ed;max-width:295px;white-space:normal;overflow-wrap:anywhere;min-width:72px}
+.aps-work th{background:#f3f6f9;position:sticky;top:0;font-weight:500;z-index:2;white-space:nowrap}
+.aps-work tbody tr:hover td{background:#f4f8ff}
+.aps-work small{color:#5f7081;font-size:12px;display:block}
+.aps-work fieldset{border:none;display:grid;gap:14px;grid-template-columns:1fr 1fr;padding:0;margin:14px 0;min-width:0}
+.aps-work fieldset label{display:grid;gap:4px;min-width:0}
+.aps-work .aps-wide{grid-column:1/-1}
+.aps-work .aps-values{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #e2e7ef;gap:6px}
+.aps-work dt{color:#576578;font-size:13px}
+.aps-work dd{font-size:22px;margin:0}
+.aps-work .aps-confirm{padding:15px;border-left:3px solid #1267c9;background:#f3f7fe}
+.aps-work .aps-confirm button{margin-left:8px}
+.aps-work .positive{background:#e8f7ee;border-left:3px solid #17734e;color:#186040;padding:10px 14px}
+.aps-work [role=alert],.aps-work .overdue{color:#b03b26}
+.aps-work [role=alert]{background:#fff4f3;padding:10px;border-left:3px solid #b03b26}
+.aps-work a{color:#1563bd}
+@media(max-width:740px){
+.aps-work fieldset{grid-template-columns:1fr}.aps-work .aps-values{grid-template-columns:1fr 1fr}
+.aps-work .aps-confirm button{display:block;width:100%;margin:8px 0}
+.aps-work .aps-bar select{width:100%}
+.aps-work .aps-title{gap:8px}
+.aps-work .aps-block{padding:12px}
+}

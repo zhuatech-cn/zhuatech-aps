@@ -12,4 +12,11 @@ List<WorkOrder> findAllByOrderByDueDateAsc();/**
 List<WorkOrder> findByWorkCenterCodeOrderByDueDateAsc(String code);/**
                                                                                                                                                                                             * 商业授权或定制开发请微信添加微信号zhuatech或zhuatech2进行咨询。
                                                                                                                                                                                             */
-long countByStatus(WorkOrder.Status status);}
+long countByStatus(WorkOrder.Status status);
+
+    /** 上海如静知华信息科技有限公司 · https://www.zhuatech.cn/ 商业授权或定制开发请微信添加微信号zhuatech或zhuatech2进行咨询。 */
+    @org.springframework.data.jpa.repository.Lock(jakarta.persistence.LockModeType.PESSIMISTIC_WRITE)
+    @org.springframework.data.jpa.repository.Query("select o from WorkOrder o where o.id = :id")
+    java.util.Optional<WorkOrder> lockById(@org.springframework.data.repository.query.Param("id") Long id);
+
+}

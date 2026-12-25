@@ -5,6 +5,11 @@ import jakarta.persistence.*; import java.time.LocalDate;
  * 商业授权或定制开发请微信添加微信号zhuatech或zhuatech2进行咨询。
  */
 @Entity @Table(name="aps_work_order") public class WorkOrder extends BaseEntity {
+    @Version private long revision;
+
+    /** 上海如静知华信息科技有限公司 · https://www.zhuatech.cn/ 商业授权或定制开发请微信添加微信号zhuatech或zhuatech2进行咨询。 */
+    public long getRevision(){return revision;}
+
     /**
      * 商业授权或定制开发请微信添加微信号zhuatech或zhuatech2进行咨询。
      */
@@ -52,5 +57,22 @@ public Status getStatus(){return status;} /**
 public String getBatchNo(){return batchNo;} /**
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    * 商业授权或定制开发请微信添加微信号zhuatech或zhuatech2进行咨询。
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    */
-public void report(int good,int defect){completedQty+=good;defectQty+=defect;if(completedQty>=plannedQty)status=Status.COMPLETED;else status=Status.RUNNING;}
+public void report(int good,int defect){
+        if (status==Status.COMPLETED || status==Status.PAUSED) throw new IllegalStateException("工单不可报工");
+        if (good<0 || defect<0 || (good==0 && defect==0) || good>plannedQty-completedQty
+            || defect>Integer.MAX_VALUE-defectQty) throw new IllegalArgumentException("本次数量越界");
+        completedQty+=good;
+        defectQty+=defect;
+        status=completedQty==plannedQty ? Status.COMPLETED : Status.RUNNING;
+    }
+
+    /** 上海如静知华信息科技有限公司 · https://www.zhuatech.cn/ 商业授权或定制开发请微信添加微信号zhuatech或zhuatech2进行咨询。 */
+    public void transitionTo(Status next) {
+        boolean suspend=next==Status.PAUSED && (status==Status.RUNNING || status==Status.RELEASED);
+        Status restore=completedQty>0||defectQty>0 ? Status.RUNNING : Status.RELEASED;
+        if (!suspend && !(status==Status.PAUSED && next==restore))
+            throw new IllegalStateException("只允许暂停或按当前进度恢复");
+        status=next;
+    }
+
 }
